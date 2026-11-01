@@ -1,0 +1,133 @@
+{
+  "serviceTypes": [
+    {
+      "serviceTypeName": "/acc/AccInput",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "bindings": [
+        {
+          "binding": "SHM",
+          "serviceId": 6101,
+          "events": [
+            {
+              "eventName": "clock_s",
+              "eventId": 1
+            },
+            {
+              "eventName": "velocity_kph",
+              "eventId": 2
+            },
+            {
+              "eventName": "obstacle_distance_m",
+              "eventId": 3
+            },
+            {
+              "eventName": "engage_status",
+              "eventId": 4
+            },
+            {
+              "eventName": "engage_request",
+              "eventId": 5
+            },
+            {
+              "eventName": "delta_speed_kph",
+              "eventId": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "serviceTypeName": "/acc/AccCommand",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "bindings": [
+        {
+          "binding": "SHM",
+          "serviceId": 6102,
+          "events": [
+            {
+              "eventName": "command",
+              "eventId": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "serviceInstances": [
+    {
+      "instanceSpecifier": "acc/input",
+      "serviceTypeName": "/acc/AccInput",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "instances": [
+        {
+          "instanceId": 1,
+          "asil-level": "QM",
+          "binding": "SHM",
+          "events": [
+            {
+              "eventName": "clock_s",
+              "numberOfSampleSlots": 16,
+              "maxSubscribers": 2
+            },
+            {
+              "eventName": "velocity_kph",
+              "numberOfSampleSlots": 16,
+              "maxSubscribers": 2
+            },
+            {
+              "eventName": "obstacle_distance_m",
+              "numberOfSampleSlots": 16,
+              "maxSubscribers": 2
+            },
+            {
+              "eventName": "engage_status",
+              "numberOfSampleSlots": 16,
+              "maxSubscribers": 2
+            },
+            {
+              "eventName": "engage_request",
+              "numberOfSampleSlots": 16,
+              "maxSubscribers": 2
+            },
+            {
+              "eventName": "delta_speed_kph",
+              "numberOfSampleSlots": 16,
+              "maxSubscribers": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "instanceSpecifier": "acc/command",
+      "serviceTypeName": "/acc/AccCommand",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "instances": [
+        {
+          "instanceId": 1,
+          "asil-level": "QM",
+          "binding": "SHM",
+          "events": [
+            {
+              "eventName": "command",
+              "numberOfSampleSlots": 16,
+              "maxSubscribers": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -19,3 +19,21 @@ cc_test(
         "@googletest//:gtest_main",
     ],
 )
+
+cc_binary(
+    name = "acc_gateway",
+    srcs = ["main.cpp"],
+    data = [
+        "//config:logging_gateway.json",
+        "//config:mw_com_config.json",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":output_policy",
+        "//src/acc/com:acc_services",
+        "//src/acc/xcom",
+        "@score_baselibs//score/mw/log",
+        "@score_communication//score/mw/com",
+        "@zenoh-cpp",
+    ],
+)

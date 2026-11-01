@@ -1,0 +1,7 @@
+{
+  "appId": "ACCG",
+  "appDesc": "ACC gateway",
+  "logLevel": "kInfo",
+  "logLevelThresholdConsole": "kInfo",
+  "logMode": "kConsole"
+}
