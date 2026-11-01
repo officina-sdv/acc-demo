@@ -7,6 +7,7 @@
 
 #include "src/acc/com/acc_services.h"
 #include "src/acc/core/acc_controller.h"
+#include "src/acc/persistence/async_set_speed_store.h"
 #include "src/acc/persistence/kvs_set_speed_store.h"
 
 #include "score/mw/com/runtime.h"
@@ -104,7 +105,9 @@ int main(int argc, const char* argv[])
         score::mw::log::LogError() << "cannot open the set speed store in " << options->kvs_dir;
         return EXIT_FAILURE;
     }
-    acc::AccController controller{config, store.get()};
+    // Storage writes run on their own thread so that they never delay the control cycle.
+    acc::AsyncSetSpeedStore async_store{*store};
+    acc::AccController controller{config, &async_store};
     if (controller.set_speed_kph().has_value())
     {
         score::mw::log::LogInfo() << "restored set speed " << *controller.set_speed_kph() << " km/h";

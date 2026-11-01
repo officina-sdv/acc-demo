@@ -13,6 +13,7 @@ cc_binary(
     deps = [
         "//src/acc/com:acc_services",
         "//src/acc/core:acc_core",
+        "//src/acc/persistence:async_set_speed_store",
         "//src/acc/persistence:kvs_set_speed_store",
         "@score_baselibs//score/mw/log",
         "@score_communication//score/mw/com",
