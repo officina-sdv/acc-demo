@@ -23,3 +23,21 @@ cc_test(
         "@googletest//:gtest_main",
     ],
 )
+
+cc_library(
+    name = "async_set_speed_store",
+    srcs = ["async_set_speed_store.cpp"],
+    hdrs = ["async_set_speed_store.h"],
+    visibility = ["//visibility:public"],
+    deps = ["//src/acc/core:acc_core"],
+)
+
+cc_test(
+    name = "async_set_speed_store_test",
+    size = "small",
+    srcs = ["async_set_speed_store_test.cpp"],
+    deps = [
+        ":async_set_speed_store",
+        "@googletest//:gtest_main",
+    ],
+)
