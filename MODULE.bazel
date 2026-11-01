@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 The Officina SDV Authors
+module(
+    name = "acc_demo",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
+
+# Eclipse S-CORE v0.9 module versions
+bazel_dep(name = "score_bazel_platforms", version = "1.0.0")
+bazel_dep(name = "score_baselibs", version = "0.2.12")
+bazel_dep(name = "score_logging", version = "0.2.4")
+bazel_dep(name = "score_communication", version = "0.4.0")
+bazel_dep(name = "score_persistency", version = "0.3.5")
+
+bazel_dep(name = "score_bazel_cpp_toolchains", version = "0.5.4", dev_dependency = True)
+
+gcc = use_extension("@score_bazel_cpp_toolchains//extensions:gcc.bzl", "gcc", dev_dependency = True)
+gcc.toolchain(
+    name = "score_gcc_x86_64_toolchain",
+    target_cpu = "x86_64",
+    target_os = "linux",
+    use_default_package = True,
+    version = "12.2.0",
+)
+use_repo(gcc, "score_gcc_x86_64_toolchain")
+
+# Zenoh (X-COM bus), C++ API on the zenoh-pico backend
+bazel_dep(name = "zenoh-cpp", version = "1.10.1")
+bazel_dep(name = "zenoh-pico", version = "1.10.1")

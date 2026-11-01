@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 The Officina SDV Authors
+
+# Module registries: Eclipse S-CORE first, then the Bazel Central Registry.
+# Resolved module versions and registry file hashes are pinned in MODULE.bazel.lock.
+common --registry=https://raw.githubusercontent.com/eclipse-score/bazel_registry/main/
+common --registry=https://bcr.bazel.build
+
+# Host build with the S-CORE GCC 12.2.0 toolchain (Linux x86_64).
+build --host_platform=@score_bazel_platforms//:x86_64-linux-gcc_12.2.0-posix
+build --platforms=@score_bazel_platforms//:x86_64-linux-gcc_12.2.0-posix
+build --extra_toolchains=@score_gcc_x86_64_toolchain//:x86_64-linux-gcc_12.2.0
+
+# S-CORE feature flags for a plain Linux host (no typed shared-memory daemon,
+# no remote logging, nlohmann JSON backend, stub tracing).
+common --@score_baselibs//score/json:base_library=nlohmann
+common --@score_communication//score/memory/shared/flags:use_typedshmd=False
+common --@score_logging//score/mw/log/flags:KRemote_Logging=False
+common --@score_baselibs//score/analysis/tracing/generic_trace_library:implementation=@score_baselibs//score/analysis/tracing/generic_trace_library/stub_implementation
+build --cxxopt=-Wno-error=mismatched-new-delete
+build --cxxopt=-Wno-error=deprecated-declarations
+
+# Zenoh C++ API on the zenoh-pico backend (pure C, no Rust toolchain needed).
+common --@zenoh-cpp//:use_zenoh_pico=True
+# The toolchain defines _XOPEN_SOURCE=700, which hides the BSD socket flags zenoh-pico needs.
+build --per_file_copt=external/zenoh-pico.*@-D_DEFAULT_SOURCE
+
+test --test_output=errors
