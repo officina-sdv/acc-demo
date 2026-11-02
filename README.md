@@ -66,6 +66,8 @@ Every payload is UTF-8 text: numbers in decimal notation, booleans as `true`/`fa
 
 Freshness is measured from the moment the gateway receives each sample from the bus.
 
+The periodic inputs must arrive at 50 Hz or faster. A slower publisher, for example a simulator stepping at 20 Hz, makes acc-demo cancel at once, because the deadlines are what keep the reaction within the 50 ms budget.
+
 ## Eclipse S-CORE versions
 
 From the S-CORE v0.9 release (reference integration v0.9.0), resolved by Bazel and recorded in `MODULE.bazel.lock`:
@@ -129,6 +131,10 @@ bazel-bin/src/acc/controller/acc_controller --kvs-dir run/kvs \
 ```
 
 Logging goes to the console. Set `MW_LOG_CONFIG_FILE` to `config/logging_gateway.json` or `config/logging_controller.json` to set the application IDs and log levels.
+
+## Validation
+
+[officina-validation](https://github.com/officina-sdv/officina-validation) drives acc-demo end to end: a headless vehicle model on the same X-COM bus, five scenarios (nominal cruise, lead vehicle approach, speed signal loss, silent controller, reaction timing) and a verdict with evidence for each. As Officina SDV gains its pieces, the same build, tests and scenarios run through it: first as workflows on an Officina SDV lab, then as pull-request checks with the scenarios as required checks.
 
 ## Not yet included
 
