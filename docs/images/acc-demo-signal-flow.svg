@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" role="img" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- SPDX-FileCopyrightText: 2026 The Officina SDV Authors -->
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title>acc-demo signal flow: six inputs from the X-COM bus, the controller with its speed and gap loops and its freshness watchdog, three outputs, and the 50 ms reaction budget split into deadline, control cycle and transport margin</title>
+  <defs><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6db3"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f5e0f"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#59626b"/></marker></defs>
+  <rect width="860" height="470" fill="#ffffff"/>
+  <rect x="16" y="24" width="270" height="262" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="32" y="50" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Inputs from the X-COM bus</text>
+  <text x="32" y="74" font-size="13" fill="#59626b" text-anchor="start">periodic: every 20 ms,</text>
+  <text x="32" y="92" font-size="13" fill="#59626b" text-anchor="start">35 ms deadline each</text>
+  <text x="32" y="118" font-size="13" fill="#1f2328" text-anchor="start">clock_status (s)</text>
+  <text x="32" y="138" font-size="13" fill="#1f2328" text-anchor="start">velocity_status (km/h)</text>
+  <text x="32" y="158" font-size="13" fill="#1f2328" text-anchor="start">near_obstacle_distance (m)</text>
+  <text x="32" y="178" font-size="13" fill="#1f2328" text-anchor="start">cc_engage_sts (bool)</text>
+  <text x="32" y="210" font-size="13" fill="#59626b" text-anchor="start">from the driver</text>
+  <text x="32" y="236" font-size="13" fill="#1f2328" text-anchor="start">cc_engage_req (bool)</text>
+  <text x="32" y="256" font-size="13" fill="#1f2328" text-anchor="start">delta_speed (km/h)</text>
+  <rect x="326" y="24" width="270" height="262" rx="8" fill="#ffffff" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="342" y="50" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">acc_controller, every 5 ms</text>
+  <rect x="342" y="68" width="238" height="88" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="461.0" y="100" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Speed loop and gap loop</text>
+  <text x="461.0" y="119" font-size="13" fill="#59626b" text-anchor="middle">the lower acceleration wins,</text>
+  <text x="461.0" y="137" font-size="13" fill="#59626b" text-anchor="middle">limited to [−3, +2] m/s²</text>
+  <rect x="342" y="172" width="238" height="100" rx="8" fill="#f6f7f8" stroke="#8f5e0f" stroke-width="1.5"/>
+  <text x="461.0" y="201" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="600">Freshness watchdog</text>
+  <text x="461.0" y="220" font-size="13" fill="#59626b" text-anchor="middle">a stale periodic input cancels</text>
+  <text x="461.0" y="238" font-size="13" fill="#59626b" text-anchor="middle">and requests zero acceleration;</text>
+  <text x="461.0" y="256" font-size="13" fill="#59626b" text-anchor="middle">latched until the next engage</text>
+  <rect x="636" y="24" width="208" height="262" rx="8" fill="#f6f7f8" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="652" y="50" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Outputs, every 20 ms</text>
+  <text x="652" y="84" font-size="13" fill="#1f2328" text-anchor="start">target_speed (km/h)</text>
+  <text x="652" y="110" font-size="13" fill="#1f2328" text-anchor="start">acceleration_request_mps2</text>
+  <text x="652" y="128" font-size="13" fill="#59626b" text-anchor="start">(m/s², [−3, +2])</text>
+  <text x="652" y="154" font-size="13" fill="#8f5e0f" text-anchor="start">cancel_req (bool)</text>
+  <text x="652" y="172" font-size="13" fill="#59626b" text-anchor="start">a new cancel is</text>
+  <text x="652" y="190" font-size="13" fill="#59626b" text-anchor="start">published at once</text>
+  <path d="M288 155 L324 155" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M598 112 L634 112" fill="none" stroke="#2f6db3" stroke-width="2" marker-end="url(#a-blue)"/>
+  <path d="M598 222 L634 222" fill="none" stroke="#8f5e0f" stroke-width="2" marker-end="url(#a-amber)"/>
+  <text x="16" y="326" font-size="14" fill="#1f2328" text-anchor="start" font-weight="600">Reaction budget: from the last sample of a lost input to the cancel on the bus</text>
+  <rect x="130" y="346" width="420" height="36" rx="4" fill="#f6f7f8" stroke="#2f6db3" stroke-width="1.5"/>
+  <text x="340" y="369" font-size="13" fill="#1f2328" text-anchor="middle">35 ms input deadline</text>
+  <rect x="550" y="346" width="60" height="36" rx="4" fill="#f6f7f8" stroke="#2f6db3" stroke-width="1.5"/>
+  <text x="580" y="369" font-size="13" fill="#1f2328" text-anchor="middle">5 ms</text>
+  <rect x="610" y="346" width="60" height="36" rx="4" fill="#f6f7f8" stroke="#2f6db3" stroke-width="1.5"/>
+  <text x="640" y="369" font-size="13" fill="#1f2328" text-anchor="middle">5 ms</text>
+  <rect x="670" y="346" width="60" height="36" rx="4" fill="#ffffff" stroke="#d8dce0" stroke-width="1.5"/>
+  <text x="700" y="369" font-size="13" fill="#59626b" text-anchor="middle">spare</text>
+  <text x="130" y="404" font-size="13" fill="#59626b" text-anchor="start">0 ms: last sample</text>
+  <text x="730" y="404" font-size="13" fill="#59626b" text-anchor="end">50 ms budget</text>
+  <text x="430" y="436" font-size="13" fill="#59626b" text-anchor="middle">35 ms deadline + 5 ms control cycle + 5 ms transport margin = 45 ms worst case by design</text>
+</svg>
