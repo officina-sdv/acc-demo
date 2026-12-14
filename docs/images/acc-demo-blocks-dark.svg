@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 350" width="860" height="350" role="img" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!-- SPDX-FileCopyrightText: 2026 The Officina SDV Authors -->
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title>acc-demo block diagram: a vehicle on the X-COM bus, the acc_gateway and acc_controller processes linked by S-CORE mw::com, and the S-CORE key-value store that keeps the set speed</title>
+  <defs><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7aa7e6"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9a441"/></marker><marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a2aab2"/></marker></defs>
+  <rect width="860" height="350" fill="#1e2227"/>
+  <rect x="16" y="120" width="140" height="90" rx="8" fill="#1e2227" stroke="#383e46" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="86.0" y="153" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">Vehicle</text>
+  <text x="86.0" y="172" font-size="13" fill="#a2aab2" text-anchor="middle">or a vehicle model</text>
+  <text x="86.0" y="190" font-size="13" fill="#a2aab2" text-anchor="middle">(simulation)</text>
+  <rect x="196" y="120" width="130" height="90" rx="8" fill="#1e2227" stroke="#383e46" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="261.0" y="153" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">X-COM bus</text>
+  <text x="261.0" y="172" font-size="13" fill="#a2aab2" text-anchor="middle">Zenoh router,</text>
+  <text x="261.0" y="190" font-size="13" fill="#a2aab2" text-anchor="middle">UTF-8 text</text>
+  <path d="M158 165 L194 165" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+  <rect x="366" y="24" width="482" height="310" rx="8" fill="#1e2227" stroke="#383e46" stroke-width="1.5"/>
+  <text x="382" y="50" font-size="14" fill="#dde1e5" text-anchor="start" font-weight="600">acc-demo: Eclipse S-CORE v0.9, C++, Bazel</text>
+  <rect x="382" y="110" width="170" height="110" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="467.0" y="144" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">acc_gateway</text>
+  <text x="467.0" y="163" font-size="13" fill="#a2aab2" text-anchor="middle">parses and</text>
+  <text x="467.0" y="181" font-size="13" fill="#a2aab2" text-anchor="middle">time-stamps inputs,</text>
+  <text x="467.0" y="199" font-size="13" fill="#a2aab2" text-anchor="middle">publishes commands</text>
+  <rect x="662" y="110" width="170" height="110" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="747.0" y="144" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">acc_controller</text>
+  <text x="747.0" y="163" font-size="13" fill="#a2aab2" text-anchor="middle">set speed, gap</text>
+  <text x="747.0" y="181" font-size="13" fill="#a2aab2" text-anchor="middle">keeping, freshness</text>
+  <text x="747.0" y="199" font-size="13" fill="#a2aab2" text-anchor="middle">watchdog</text>
+  <path d="M328 165 L380 165" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+  <text x="607" y="92" font-size="13" fill="#a2aab2" text-anchor="middle">mw::com, shared memory</text>
+  <path d="M554 145 L660 145" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="607" y="137" font-size="13" fill="#a2aab2" text-anchor="middle">inputs</text>
+  <path d="M660 185 L554 185" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="607" y="204" font-size="13" fill="#a2aab2" text-anchor="middle">commands</text>
+  <rect x="662" y="262" width="170" height="58" rx="8" fill="#282d34" stroke="#383e46" stroke-width="1.5"/>
+  <text x="747.0" y="288" font-size="14" fill="#dde1e5" text-anchor="middle" font-weight="600">S-CORE persistency</text>
+  <text x="747.0" y="307" font-size="13" fill="#a2aab2" text-anchor="middle">key-value store</text>
+  <path d="M747 222 L747 260" fill="none" stroke="#7aa7e6" stroke-width="2" marker-end="url(#a-blue)" marker-start="url(#a-blue)"/>
+  <text x="737" y="246" font-size="13" fill="#a2aab2" text-anchor="end">set speed</text>
+  <text x="467" y="250" font-size="13" fill="#a2aab2" text-anchor="middle">cancels on behalf of a</text>
+  <text x="467" y="268" font-size="13" fill="#a2aab2" text-anchor="middle">controller silent for 30 ms</text>
+</svg>
