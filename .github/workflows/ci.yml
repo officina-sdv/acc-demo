@@ -59,8 +59,8 @@ jobs:
           path: |
             ~/.cache/bazel-repo
             ~/.cache/bazel-disk
-          key: bazel-${ runner.os }-${ hashFiles('.bazelversion', 'MODULE.bazel.lock') }
-          restore-keys: bazel-${ runner.os }-
+          key: bazel-${{ runner.os }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock') }}
+          restore-keys: bazel-${{ runner.os }}-
       - name: Build
         run: bazelisk build --lockfile_mode=error --repository_cache="$HOME/.cache/bazel-repo" --disk_cache="$HOME/.cache/bazel-disk" //src/...
       - name: Test
